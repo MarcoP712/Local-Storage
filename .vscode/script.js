@@ -2,10 +2,8 @@ let myData = ['Banana','not Banana', 'Apple'];
 
 function init(){
     getFromLocalStorage();
-    render()
+    render();
 }
-
-
 
 function saveData(){
     let inputRef = document.getElementById('data_input');
@@ -15,25 +13,36 @@ function saveData(){
     }
 
     saveToLocalStorage();
-
     render();
+
     inputRef.value = "";
 }
 
-
 function saveToLocalStorage(){
+    localStorage.setItem("myData", JSON.stringify(myData));
 }
-
 
 function getFromLocalStorage() {
-}
+    let data = localStorage.getItem("myData");
 
+    if(data){
+        myData = JSON.parse(data);
+    }
+}
 
 function render(){
     let contentRef = document.getElementById('content');
     contentRef.innerHTML = "";
 
     for (let index = 0; index < myData.length; index++) {
-        contentRef.innerHTML += `<p>${myData[index]}</p>`
+        contentRef.innerHTML += `<p>${myData[index]}</p>`;
+    }
+}
+
+function getFromLocalStorage() {
+    let data = localStorage.getItem("myData");
+
+    if (data !== null) {
+        myData = JSON.parse(data);
     }
 }
